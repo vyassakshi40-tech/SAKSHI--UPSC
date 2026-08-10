@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b4bdb">
+<title>Sakshi UPSC August Mission</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5fc;color:#18181b;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:14px}.hero{background:linear-gradient(135deg,#5144c7,#8b5cf6);color:#fff;padding:22px;border-radius:24px}
+h1{margin:0;font-size:27px}h2{font-size:19px}.card,.stat{background:#fff;border:1px solid #e7e5ee;border-radius:18px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat b{font-size:23px}.row{padding:10px 0;border-bottom:1px solid #eee}
+button{border:0;border-radius:12px;padding:11px 14px;margin:5px 4px 0 0;font-weight:750;background:#18181b;color:white}
+input{width:19px;height:19px;accent-color:#198754}.pill{background:#eeecff;color:#4b3db9;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.small{font-size:13px;color:#707078}.progress{height:11px;background:#ecebf1;border-radius:99px;overflow:hidden}.fill{height:100%;background:#5b4bdb;width:0}
+.exercise{background:#faf9ff;border-radius:14px;padding:11px;margin:8px 0}.quote{font-size:19px;font-weight:800;margin-top:10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b4bdb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sakshi UPSC">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head><body><div class="wrap">
+<div class="hero">
+<h1>📚 Sakshi — UPSC August Mission</h1>
+<div>🎯 NCERT • 📰 Current Affairs • 🏃‍♀️ Focus Exercise</div>
+<div class="quote" id="quote">💜 Perfect नहीं, consistent बनो.</div>
+<button onclick="enableSound()">🔔 Morning Sound ON</button>
+<button onclick="testSound()">🔊 Test Sound</button>
+<button onclick="resetAll()">Reset</button>
+</div>
+
+<div class="grid">
+<div class="stat">📊 Progress<br><b id="p">0%</b></div>
+<div class="stat">📚 NCERT<br><b id="n">0/22</b></div>
+<div class="stat">📰 CA<br><b id="c">0/22</b></div>
+<div class="stat">🔥 Streak<br><b id="s">0</b></div>
+</div>
+
+<div class="card"><h2>🌅 Morning Routine</h2>
+<div class="row">⏰ <b>5:30</b> — उठना</div>
+<div class="row">🧘 <b>5:35–5:38</b> — Breathing</div>
+<div class="row">🏃‍♀️ <b>5:38–5:43</b> — Brisk walk</div>
+<div class="row">🧱 <b>5:43–5:46</b> — Wall push-ups</div>
+<div class="row">🪑 <b>5:46–5:50</b> — Chair squats</div>
+<div class="row">🔄 <b>5:50–5:53</b> — Shoulder mobility</div>
+<div class="row">🧘‍♀️ <b>5:53–5:55</b> — Cool-down</div>
+<div class="row">🚿 <b>5:55–6:55</b> — Ready + breakfast</div>
+<div class="row">💼 <b>7:00–3:00</b> — Job</div></div>
+
+<div class="card"><h2>🏃‍♀️ Exercise Guide — Beginner</h2>
+<div class="small">पहले सप्ताह का लक्ष्य: habit बनाना, थकाना नहीं। दर्द/चक्कर/असहजता हो तो exercise रोक दो.</div>
+<div id="ex"></div></div>
+
+<div class="card"><h2>🔔 Morning Fast Mode</h2>
+<div class="row">🕡 <b>6:30</b> — “30 मिनट बाकी — ready होना शुरू करो!”</div>
+<div class="row">🕡 <b>6:40</b> — “20 मिनट बाकी!”</div>
+<div class="row">🕡 <b>6:50</b> — “10 मिनट बाकी — अब finish करो!”</div>
+<div class="row">🚨 <b>6:55</b> — “5 मिनट बाकी — Job के लिए ready हो जाओ!”</div>
+<div class="small">Sound/notification के लिए browser permission और app/page खुला रहना जरूरी है।</div></div>
+
+<div class="card"><h2>🌆 Library — 5:30–10:00</h2>
+<div class="row">📖 <b>5:30–7:00</b> — NCERT Session 1</div>
+<div class="row">☕ <b>7:00–7:15</b> — Break</div>
+<div class="row">📖 <b>7:15–8:45</b> — NCERT Session 2</div>
+<div class="row">☕ <b>8:45–9:00</b> — Break</div>
+<div class="row">📰 <b>9:00–9:40</b> — August Current Affairs</div>
+<div class="row">🔁 <b>9:40–10:00</b> — Revision</div></div>
+
+<div class="card"><h2>🎯 10–31 August Targets</h2><div id="list"></div><div class="progress"><div class="fill" id="f"></div></div></div>
+
+<div class="card"><h2>🧠 Focus Mode</h2>
+<p>💭 Thought आए → <b>Later List</b> में लिखो → वापस NCERT.</p>
+<p>📵 Library में phone silent/dूर.</p>
+<p>🔥 “आज सिर्फ आज का target.”</p></div>
+</div>
+
+<script>
+const T=[["10 Aug", "Class 6 History", "Our Pasts–I"], ["11 Aug", "Class 6 Geography", "The Earth Our Habitat"], ["12 Aug", "Class 6 Civics", "Social and Political Life–I"], ["13 Aug", "Class 7 History", "Our Pasts–II"], ["14 Aug", "Class 7 Geography", "Our Environment"], ["15 Aug", "Class 7 Civics", "Social and Political Life–II"], ["16 Aug", "Class 8 History", "Our Pasts–III"], ["17 Aug", "Class 8 Geography", "Resources and Development"], ["18 Aug", "Class 8 Civics", "Social and Political Life–III"], ["19 Aug", "Class 9 History", "India and the Contemporary World–I"], ["20 Aug", "Class 9 Geography", "Contemporary India–I"], ["21 Aug", "Class 9 Civics", "Democratic Politics–I"], ["22 Aug", "Class 10 History", "India and the Contemporary World–II"], ["23 Aug", "Class 10 Geography", "Contemporary India–II"], ["24 Aug", "Class 10 Civics", "Democratic Politics–II"], ["25 Aug", "Class 10 Economics", "Understanding Economic Development"], ["26 Aug", "Class 11 History", "Themes in World History"], ["27 Aug", "Class 12 History I", "Themes in Indian History–I"], ["28 Aug", "Class 12 History II", "Themes in Indian History–II"], ["29 Aug", "Class 12 History III", "Themes in Indian History–III"], ["30 Aug", "Class 11 Geography", "Fundamentals of Physical Geography + India: Physical Environment"], ["31 Aug", "Class 12 Geography", "Fundamentals of Human Geography + India: People and Economy"]];const E=[["🧘", "Breathing", "3 min", "आराम से बैठो। नाक से धीरे सांस लो, धीरे छोड़ो। बस सांस पर ध्यान।"], ["🚶‍♀️", "Brisk Walk", "5 min", "घर में या बाहर सामान्य से थोड़ा तेज चलो। दौड़ना नहीं है।"], ["🧱", "Wall Push-up", "3 min", "दीवार से एक हाथ की दूरी पर खड़ी हो। हथेलियाँ दीवार पर। शरीर सीधा रखते हुए धीरे आगे झुको, फिर पीछे धकेलो।"], ["🪑", "Chair Squat", "4 min", "कुर्सी पीछे रखकर खड़ी हो। जैसे बैठने वाली हो वैसे धीरे नीचे जाओ, फिर खड़ी हो। जरूरत हो तो कुर्सी को हल्का touch करो।"], ["🔄", "Shoulder Mobility", "3 min", "कंधों को धीरे 10 बार आगे और 10 बार पीछे घुमाओ। गर्दन को जोर से न घुमाएँ।"], ["🧘‍♀️", "Cool-down", "2 min", "धीरे खड़ी/बैठी रहो, सांस सामान्य करो और शरीर को relax करो।"]];const K="sakshi_aug_v2";let st=JSON.parse(localStorage.getItem(K)||"{}");
+function save(){localStorage.setItem(K,JSON.stringify(st));render()}function x(i,k){return !!st[i+"_"+k]}
+function setx(i,k,v){st[i+"_"+k]=v;save()}
+function render(){
+ let L=document.getElementById("list"),total=0,n=0,c=0;L.innerHTML="";
+ T.forEach((t,i)=>{let a=x(i,"n"),b=x(i,"c"),e=x(i,"e");total+=a+b+e;n+=a;c+=b;
+ let d=document.createElement("div");d.className="row";d.innerHTML=`<span class="pill">${t[0]}</span> <b>${t[1]}</b><div class="small">${t[2]}</div>
+ <label><input type="checkbox" ${a?"checked":""} onchange="setx(${i},'n',this.checked)"> 📚 NCERT</label>
+ <label><input type="checkbox" ${b?"checked":""} onchange="setx(${i},'c',this.checked)"> 📰 Current Affairs</label>
+ <label><input type="checkbox" ${e?"checked":""} onchange="setx(${i},'e',this.checked)"> 🏃 Exercise</label>`;L.appendChild(d)})
+ document.getElementById("p").textContent=Math.round(total/(T.length*3)*100)+"%";document.getElementById("n").textContent=n+"/22";document.getElementById("c").textContent=c+"/22";
+ let s=0;for(let i=T.length-1;i>=0;i--){if(x(i,"n"))s++;else break}document.getElementById("s").textContent=s;
+ document.getElementById("f").style.width=(total/(T.length*3)*100)+"%";
+}
+function showEx(){let b=document.getElementById("ex");b.innerHTML="";E.forEach((e,i)=>{let d=document.createElement("div");d.className="exercise";d.innerHTML=`<b>${e[0]} ${e[1]}</b> • ${e[2]}<div class="small">${e[3]}</div>`;b.appendChild(d)})}
+function resetAll(){if(confirm("सारा progress reset करें?")){st={};save()}}
+function tone(freq,dur=.22){try{let A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=freq;g.gain.value=.07;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur)}catch(e){}}
+function testSound(){tone(784,.18);setTimeout(()=>tone(988,.18),220);setTimeout(()=>tone(1175,.28),440)}
+async function enableSound(){localStorage.setItem("sound","1");if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();testSound();alert("Morning Sound ON 🔔")}
+function clock(){if(localStorage.getItem("sound")!=="1")return;let d=new Date(),k=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"),m={"6:30":"30 मिनट बाकी — ready होना शुरू करो!","6:40":"20 मिनट बाकी!","6:50":"10 मिनट बाकी — अब finish करो!","6:55":"🚨 5 मिनट बाकी — Job के लिए ready हो जाओ!"}[k];
+if(m&&localStorage.getItem("last")!==k){localStorage.setItem("last",k);testSound();if("Notification"in window&&Notification.permission==="granted")new Notification("Morning Fast Mode",{body:m})}}
+const Q=["💜 Perfect नहीं, consistent बनो.","🎯 आज का छोटा target = UPSC की तरफ एक कदम.","🔥 तुम कर सकती हो — बस आज का काम पूरा करो.","📚 एक NCERT आज, confidence कल ज्यादा.","🏆 Complete करो और खुद को credit दो."];
+document.getElementById("quote").textContent=Q[new Date().getDate()%Q.length];
+showEx();render();setInterval(clock,15000);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+}
+</script>
+
+</body></html>
